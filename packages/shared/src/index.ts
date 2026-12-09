@@ -94,3 +94,68 @@ export type ReviewDetailDTO = z.infer<typeof ReviewDetailDTO>;
 export type RepoDTO = z.infer<typeof RepoDTO>;
 export type StatsDTO = z.infer<typeof StatsDTO>;
 export type BenchRunDTO = z.infer<typeof BenchRunDTO>;
+
+/* ---------- API inputs, bench detail and envelopes (added for apps/api) ---------- */
+export const RepoSettings = z.object({
+  confidenceThreshold: z.number().min(0).max(1),
+  ignorePaths: z.array(z.string()),
+});
+
+export const UpdateRepoInput = z
+  .object({
+    enabled: z.boolean().optional(),
+    settings: RepoSettings.partial().optional(),
+  })
+  .refine((v) => v.enabled !== undefined || v.settings !== undefined, { message: "Nothing to update" });
+
+export const FeedbackInput = z.object({ feedback: z.enum(["useful", "false_positive"]) });
+
+export const ReviewListQuery = z.object({
+  repo: z.string().optional(),
+  status: ReviewStatus.optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(20),
+});
+
+export const BenchCaseKind = z.enum(["buggy", "clean"]);
+export const BenchCaseDTO = z.object({
+  id: z.string(),
+  caseId: z.string(),
+  kind: BenchCaseKind,
+  repo: z.string(),
+  title: z.string(),
+  hit: z.boolean(),
+  findingsCount: z.number().int(),
+  falsePositives: z.number().int(),
+  costUsd: z.number(),
+  latencyMs: z.number().int(),
+  notes: z.string().nullable(),
+});
+export const BenchRunDetailDTO = BenchRunDTO.extend({
+  avgLatencyMs: z.number(),
+  p95LatencyMs: z.number(),
+  config: z.record(z.unknown()),
+  cases: z.array(BenchCaseDTO),
+});
+
+export const HealthDTO = z.object({
+  status: z.enum(["ok", "degraded"]),
+  db: z.enum(["up", "down"]),
+  uptimeSec: z.number(),
+  time: z.string(),
+});
+
+export const ApiError = z.object({
+  error: z.object({ code: z.string(), message: z.string(), details: z.unknown().optional() }),
+});
+
+export type RepoSettings = z.infer<typeof RepoSettings>;
+export type UpdateRepoInput = z.infer<typeof UpdateRepoInput>;
+export type FeedbackInput = z.infer<typeof FeedbackInput>;
+export type ReviewListQuery = z.infer<typeof ReviewListQuery>;
+export type BenchCaseKind = z.infer<typeof BenchCaseKind>;
+export type BenchCaseDTO = z.infer<typeof BenchCaseDTO>;
+export type BenchRunDetailDTO = z.infer<typeof BenchRunDetailDTO>;
+export type HealthDTO = z.infer<typeof HealthDTO>;
+export type ApiError = z.infer<typeof ApiError>;
+export type Paginated<T> = { items: T[]; total: number; page: number; pageSize: number };
