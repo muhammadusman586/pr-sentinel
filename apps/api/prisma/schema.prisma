@@ -1,0 +1,147 @@
+// PR Sentinel data model. See docs/ARCHITECTURE.md section 4.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ReviewStatus {
+  queued
+  running
+  done
+  failed
+}
+
+enum Severity {
+  critical
+  high
+  medium
+  low
+}
+
+enum Category {
+  bug
+  security
+  performance
+  concurrency
+  error_handling @map("error-handling")
+  style
+}
+
+enum Feedback {
+  none
+  useful
+  false_positive
+}
+
+enum BenchCaseKind {
+  buggy
+  clean
+}
+
+model Installation {
+  id                   String       @id @default(cuid())
+  githubInstallationId Int          @unique
+  accountLogin         String
+  createdAt            DateTime     @default(now())
+  repositories         Repository[]
+}
+
+model Repository {
+  id             String       @id @default(cuid())
+  installationId String
+  installation   Installation @relation(fields: [installationId], references: [id], onDelete: Cascade)
+  fullName       String       @unique
+  enabled        Boolean      @default(true)
+  /// { confidenceThreshold: number, ignorePaths: string[] }
+  settings       Json         @default("{\"confidenceThreshold\":0.6,\"ignorePaths\":[]}")
+  createdAt      DateTime     @default(now())
+  reviews        Review[]
+
+  @@index([installationId])
+}
+
+model Review {
+  id           String       @id @default(cuid())
+  repoId       String
+  repo         Repository   @relation(fields: [repoId], references: [id], onDelete: Cascade)
+  prNumber     Int
+  prTitle      String
+  headSha      String
+  status       ReviewStatus @default(queued)
+  model        String
+  inputTokens  Int          @default(0)
+  outputTokens Int          @default(0)
+  costUsd      Float        @default(0)
+  latencyMs    Int          @default(0)
+  error        String?
+  githubReviewId BigInt?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  findings     Finding[]
+
+  @@unique([repoId, prNumber, headSha])
+  @@index([createdAt])
+  @@index([status])
+}
+
+model Finding {
+  id              String   @id @default(cuid())
+  reviewId        String
+  review          Review   @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  file            String
+  startLine       Int
+  endLine         Int
+  severity        Severity
+  category        Category
+  title           String
+  explanation     String
+  suggestion      String?
+  confidence      Float
+  githubCommentId BigInt?
+  feedback        Feedback @default(none)
+  createdAt       DateTime @default(now())
+
+  @@index([reviewId])
+  @@index([feedback])
+}
+
+model BenchRun {
+  id             String      @id @default(cuid())
+  datasetVersion String
+  /// { model: string, selfCheck: boolean, contextTokens?: number, ... }
+  config         Json
+  recall         Float
+  precision      Float
+  fpPerPr        Float
+  avgCostUsd     Float
+  avgLatencyMs   Int
+  p50LatencyMs   Int
+  p95LatencyMs   Int
+  createdAt      DateTime    @default(now())
+  cases          BenchCase[]
+
+  @@index([createdAt])
+}
+
+model BenchCase {
+  id             String        @id @default(cuid())
+  runId          String
+  run            BenchRun      @relation(fields: [runId], references: [id], onDelete: Cascade)
+  caseId         String
+  kind           BenchCaseKind
+  repo           String
+  title          String
+  hit            Boolean
+  findingsCount  Int
+  falsePositives Int
+  costUsd        Float
+  latencyMs      Int
+  notes          String?
+
+  @@unique([runId, caseId])
+}
