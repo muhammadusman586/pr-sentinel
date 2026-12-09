@@ -1,0 +1,31 @@
+{
+  "name": "@pr-sentinel/review-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PR Sentinel review engine: diff parsing, context building, LLM review, self-check and filtering",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "review": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@pr-sentinel/shared": "workspace:*",
+    "p-limit": "^7.3.3",
+    "parse-diff": "^0.14.0",
+    "picomatch": "^4.0.3",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/picomatch": "^4.0.2",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
