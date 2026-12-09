@@ -16,7 +16,7 @@ export type StatisticsCardProps = {
 
 const statusConfig = {
   within: {
-    color: 'bg-green-600/10 dark:bg-green-400/10 text-green-600 dark:text-green-400',
+    color: 'bg-pass/10 text-pass',
     icon: (
       <TrendingUpIcon
       />
@@ -24,7 +24,7 @@ const statusConfig = {
     label: 'On Track'
   },
   observe: {
-    color: 'bg-amber-600/10 dark:bg-amber-400/10 text-amber-600 dark:text-amber-400',
+    color: 'bg-warn/10 text-warn',
     icon: (
       <MinusIcon
       />
@@ -40,7 +40,7 @@ const statusConfig = {
     label: 'At Risk'
   },
   unknown: {
-    color: 'bg-sky-600/10 dark:bg-sky-400/10 text-sky-600 dark:text-sky-400',
+    color: 'bg-primary/10 text-primary',
     icon: (
       <ShieldAlertIcon
       />

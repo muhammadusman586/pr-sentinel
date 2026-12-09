@@ -40,11 +40,11 @@ function StatusRow({ icon, label, status, detail }: { icon: React.ReactNode; lab
       {status === "loading" ? (
         <LoaderCircleIcon className="text-muted-foreground size-4 animate-spin" aria-label="Checking" />
       ) : status === "ok" ? (
-        <Badge className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+        <Badge className="bg-pass/10 text-pass">
           <CheckCircle2Icon /> Connected
         </Badge>
       ) : (
-        <Badge className="bg-amber-500/10 text-amber-700 dark:text-amber-400">
+        <Badge className="bg-warn/10 text-warn">
           <CircleAlertIcon /> Not configured
         </Badge>
       )}

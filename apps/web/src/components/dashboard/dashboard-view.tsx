@@ -23,7 +23,7 @@ import ReviewQualityCard from './review-quality-card'
 import ReviewsDatatable from './reviews-datatable'
 import SpendCard from './spend-card'
 
-const RECALL_TARGET = 0.8
+const RECALL_TARGET = 0.7
 
 function weekChange(days: StatsDTO['reviewsByDay'], key: 'reviews' | 'findings') {
   const sum = (slice: typeof days) => slice.reduce((total, day) => total + day[key], 0)

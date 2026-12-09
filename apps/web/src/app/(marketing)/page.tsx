@@ -1,13 +1,9 @@
 import {
   BadgeDollarSignIcon,
-  BugIcon,
-  CrosshairIcon,
   FlaskConicalIcon,
   GitPullRequestIcon,
-  ScanSearchIcon,
   ShieldCheckIcon,
   SlidersHorizontalIcon,
-  TimerIcon,
   WandSparklesIcon
 } from 'lucide-react'
 
@@ -16,9 +12,6 @@ import FAQ from '@/components/shadcn-studio/blocks/faq-component-01/faq-componen
 import Features from '@/components/shadcn-studio/blocks/features-section-01/features-section-01'
 import HeroSection from '@/components/shadcn-studio/blocks/hero-section-01/hero-section-01'
 import LogoCloud from '@/components/shadcn-studio/blocks/logo-cloud-10/logo-cloud-10'
-import StatisticsWithStatus, {
-  type StatisticsCardProps
-} from '@/components/shadcn-studio/blocks/statistics-with-status'
 import { Button } from '@/components/ui/button'
 import { benchRuns } from '@/lib/mocks/fixtures'
 import { formatLatency, formatModel, formatUsd } from '@/lib/format'
@@ -73,27 +66,27 @@ const FEATURES = [
     title: 'Tuned per repository',
     description:
       'Set a confidence threshold and ignore paths for each repo. 👍 and 👎 on findings show you where to set it.',
-    cardBorderColor: 'hover:ring-amber-500',
-    avatarTextColor: 'text-amber-600 dark:text-amber-400',
-    avatarBgColor: 'bg-amber-500/10'
+    cardBorderColor: 'hover:ring-primary',
+    avatarTextColor: 'text-primary',
+    avatarBgColor: 'bg-primary/10'
   },
   {
     icon: <BadgeDollarSignIcon />,
     title: 'Cost you can see',
     description:
       'Tokens and dollars are tracked for every review, with a monthly cap per installation. No surprise bills.',
-    cardBorderColor: 'hover:ring-amber-500',
-    avatarTextColor: 'text-amber-600 dark:text-amber-400',
-    avatarBgColor: 'bg-amber-500/10'
+    cardBorderColor: 'hover:ring-primary',
+    avatarTextColor: 'text-primary',
+    avatarBgColor: 'bg-primary/10'
   },
   {
     icon: <GitPullRequestIcon />,
     title: 'Safe by design',
     description:
       'Signed webhooks, idempotent jobs, secrets never sent to the model, and code comments treated as data, not instructions.',
-    cardBorderColor: 'hover:ring-destructive',
-    avatarTextColor: 'text-destructive',
-    avatarBgColor: 'bg-destructive/10'
+    cardBorderColor: 'hover:ring-primary',
+    avatarTextColor: 'text-primary',
+    avatarBgColor: 'bg-primary/10'
   }
 ]
 
@@ -127,40 +120,87 @@ const FAQS = [
 
 const latest = [...benchRuns].sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]
 
-const STATS: StatisticsCardProps[] = [
+type Readout = {
+  code: string
+  title: string
+  value: string
+  /** 0..1 position on the gauge */
+  gauge: number
+  /** 0..1 position of the target tick, if any */
+  target?: number
+  targetLabel?: string
+  verdict: 'pass' | 'warn' | 'fail' | 'info'
+  note: string
+}
+
+const VERDICT = {
+  pass: { symbol: '✓', label: 'On target', className: 'text-pass' },
+  warn: { symbol: '△', label: 'Below target', className: 'text-warn' },
+  fail: { symbol: '✕', label: 'Over limit', className: 'text-fail' },
+  info: { symbol: '·', label: 'Tracked', className: 'text-muted-foreground' }
+} as const
+
+const READOUTS: Readout[] = [
   {
-    title: 'Bugs caught (recall)',
+    code: 'R-01',
+    title: 'Bugs caught · recall',
     value: `${Math.round(latest.recall * 100)}%`,
-    status: latest.recall >= 0.7 ? 'within' : 'observe',
-    label: 'Out of',
-    range: '100 real bugs',
-    icon: <ScanSearchIcon />
+    gauge: latest.recall,
+    target: 0.7,
+    targetLabel: '70%',
+    verdict: latest.recall >= 0.7 ? 'pass' : 'warn',
+    note: 'of 100 real, reverse-applied bug fixes'
   },
   {
+    code: 'R-02',
     title: 'Precision',
     value: `${Math.round(latest.precision * 100)}%`,
-    status: latest.precision >= 0.75 ? 'within' : 'observe',
-    label: 'Share of',
-    range: 'findings that were real',
-    icon: <CrosshairIcon />
+    gauge: latest.precision,
+    target: 0.75,
+    targetLabel: '75%',
+    verdict: latest.precision >= 0.75 ? 'pass' : 'warn',
+    note: 'of findings were real bugs'
   },
   {
-    title: 'False positives',
-    value: latest.fpPerCleanPr.toFixed(1),
-    status: latest.fpPerCleanPr <= 0.5 ? 'within' : 'exceed',
-    label: 'Average',
-    range: 'per clean PR (50 PRs)',
-    icon: <BugIcon />
+    code: 'R-03',
+    title: 'False positives / clean PR',
+    value: latest.fpPerCleanPr.toFixed(2),
+    gauge: Math.min(latest.fpPerCleanPr, 1),
+    target: 0.5,
+    targetLabel: '≤ 0.5',
+    verdict: latest.fpPerCleanPr <= 0.5 ? 'pass' : 'fail',
+    note: 'averaged over 50 clean controls'
   },
   {
+    code: 'R-04',
     title: 'Cost per review',
     value: formatUsd(latest.avgCostUsd),
-    status: 'unknown',
-    label: 'Median time',
-    range: formatLatency(latest.p50LatencyMs),
-    icon: <TimerIcon />
+    gauge: Math.min(latest.avgCostUsd / 0.1, 1),
+    verdict: 'info',
+    note: `median time ${formatLatency(latest.p50LatencyMs)}`
   }
 ]
+
+const BAR = { pass: 'bg-primary', warn: 'bg-warn', fail: 'bg-fail', info: 'bg-primary' } as const
+
+const Ruler = ({ gauge, target, targetLabel, verdict }: Pick<Readout, 'gauge' | 'target' | 'targetLabel' | 'verdict'>) => (
+  <div className='relative mt-6 h-6' aria-hidden>
+    {/* ticks */}
+    <div className='absolute inset-x-0 bottom-0 flex h-2 justify-between'>
+      {Array.from({ length: 11 }, (_, i) => (
+        <span key={i} className={`bg-border w-px ${i % 5 === 0 ? 'h-2' : 'h-1'} self-end`} />
+      ))}
+    </div>
+    <div className='bg-border absolute inset-x-0 bottom-0 h-px' />
+    <div className={`absolute bottom-0 left-0 h-1 ${BAR[verdict]}`} style={{ width: `${gauge * 100}%` }} />
+    {target !== undefined && (
+      <div className='absolute bottom-0 flex -translate-x-1/2 flex-col items-center' style={{ left: `${target * 100}%` }}>
+        <span className='text-muted-foreground mb-0.5 font-mono text-[10px]'>{targetLabel}</span>
+        <span className='bg-foreground h-3 w-0.5' />
+      </div>
+    )}
+  </div>
+)
 
 const LandingPage = () => {
   return (
@@ -184,10 +224,31 @@ const LandingPage = () => {
               <a href='/benchmark'>See every run</a>
             </Button>
           </div>
-          <div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
-            {STATS.map(card => (
-              <StatisticsWithStatus key={card.title} {...card} />
-            ))}
+          <div className='registration-marks relative'>
+            <div className='bg-border grid gap-px overflow-hidden rounded-md border sm:grid-cols-2 xl:grid-cols-4'>
+              {READOUTS.map(r => {
+                const v = VERDICT[r.verdict]
+                return (
+                  <div key={r.code} className='bg-card flex flex-col p-6'>
+                    <div className='text-muted-foreground flex items-center justify-between font-mono text-[11px] tracking-wide uppercase'>
+                      <span>{r.title}</span>
+                      <span>{r.code}</span>
+                    </div>
+                    <div className='mt-4 font-mono text-5xl font-medium tracking-tight tabular-nums'>{r.value}</div>
+                    <Ruler gauge={r.gauge} target={r.target} targetLabel={r.targetLabel} verdict={r.verdict} />
+                    <div className='mt-4 flex items-center justify-between gap-2 text-sm'>
+                      <span className='text-muted-foreground'>{r.note}</span>
+                      <span className={`shrink-0 font-mono text-xs font-semibold ${v.className}`}>
+                        {v.symbol} {v.label}
+                      </span>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+            <p className='text-muted-foreground mt-3 font-mono text-[11px] tracking-wide uppercase'>
+              {latest.id.replace('_', ' ')} · {new Date(latest.createdAt).toISOString().slice(0, 10)} · demo data
+            </p>
           </div>
         </div>
       </section>

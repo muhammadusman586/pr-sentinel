@@ -31,7 +31,7 @@ import { cn } from '@/lib/utils'
 
 const statusStyles: Record<ReviewSummaryDTO['status'], string> = {
   done: 'bg-primary/10 text-primary',
-  running: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+  running: 'bg-warn/10 text-warn',
   queued: 'bg-muted text-muted-foreground',
   failed: 'bg-destructive/10 text-destructive'
 }
