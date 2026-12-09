@@ -22,7 +22,7 @@ export const NAV_PAGES: NavItem[] = [
 export const NAV_SUPPORT: NavItem[] = [
   { title: 'Settings', href: '/settings', icon: SettingsIcon },
   { title: 'Install GitHub App', href: '/settings#github', icon: PlugZapIcon },
-  { title: 'Docs', href: 'https://github.com/pr-sentinel/pr-sentinel#readme', icon: BookOpenIcon, external: true }
+  { title: 'Docs', href: 'https://github.com/muhammadusman586/pr-sentinel#readme', icon: BookOpenIcon, external: true }
 ]
 
 export const ALL_NAV = [...NAV_OVERVIEW, ...NAV_PAGES, ...NAV_SUPPORT]

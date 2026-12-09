@@ -2,4 +2,4 @@
 export const GITHUB_APP_INSTALL_URL =
   process.env.NEXT_PUBLIC_GITHUB_APP_INSTALL_URL ?? "https://github.com/apps/pr-sentinel/installations/new";
 
-export const REPO_URL = "https://github.com/pr-sentinel/pr-sentinel";
+export const REPO_URL = "https://github.com/muhammadusman586/pr-sentinel";
