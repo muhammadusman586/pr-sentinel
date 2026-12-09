@@ -30,8 +30,8 @@ export function DataSourceBadge() {
           tabIndex={0}
           className={
             live
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-              : "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400"
+              ? "border-pass/30 bg-pass/10 text-pass"
+              : "border-warn/30 bg-warn/10 text-warn"
           }
         >
           {live ? <DatabaseIcon aria-hidden="true" /> : <FlaskRoundIcon aria-hidden="true" />}

@@ -17,10 +17,10 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 const STATUS: Record<ReviewStatus, { label: string; icon: LucideIcon; className: string }> = {
-  done: { label: "Done", icon: CircleCheckIcon, className: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" },
-  running: { label: "Running", icon: LoaderCircleIcon, className: "bg-sky-500/10 text-sky-700 dark:text-sky-400" },
+  done: { label: "Done", icon: CircleCheckIcon, className: "bg-pass/10 text-pass" },
+  running: { label: "Running", icon: LoaderCircleIcon, className: "bg-primary/10 text-primary" },
   queued: { label: "Queued", icon: CircleDashedIcon, className: "bg-muted text-muted-foreground" },
-  failed: { label: "Failed", icon: CircleXIcon, className: "bg-rose-500/10 text-rose-700 dark:text-rose-400" },
+  failed: { label: "Failed", icon: CircleXIcon, className: "bg-fail/10 text-fail" },
 };
 
 export const REVIEW_STATUSES = Object.keys(STATUS) as ReviewStatus[];
@@ -37,9 +37,9 @@ export function StatusBadge({ status, className }: { status: ReviewStatus; class
 }
 
 const SEVERITY: Record<Severity, { label: string; className: string; dot: string }> = {
-  critical: { label: "Critical", className: "bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30", dot: "bg-rose-500" },
-  high: { label: "High", className: "bg-orange-500/15 text-orange-700 dark:text-orange-400 border-orange-500/30", dot: "bg-orange-500" },
-  medium: { label: "Medium", className: "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30", dot: "bg-amber-500" },
+  critical: { label: "Critical", className: "bg-fail/15 text-fail border-fail/30", dot: "bg-fail" },
+  high: { label: "High", className: "bg-warn/15 text-warn border-warn/30", dot: "bg-warn" },
+  medium: { label: "Medium", className: "bg-warn/15 text-warn border-warn/30", dot: "bg-warn" },
   low: { label: "Low", className: "bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/25", dot: "bg-slate-400" },
 };
 

@@ -5,6 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-pass: var(--pass);
+  --color-warn: var(--warn);
+  --color-fail: var(--fail);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -92,6 +95,9 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.508 0.118 165.6);
+  --pass: oklch(0.527 0.154 150.069);
+  --warn: oklch(0.555 0.163 48.998);
+  --fail: var(--destructive);
 }
 
 .dark {
@@ -126,6 +132,9 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.696 0.17 162.5);
+  --pass: oklch(0.792 0.209 151.711);
+  --warn: oklch(0.828 0.189 84.429);
+  --fail: var(--destructive);
 }
 
 @layer base {
@@ -153,4 +162,46 @@
   kbd {
     font-family: var(--font-mono);
   }
+}
+
+/* ---- PR Sentinel signature: measurement language ---- */
+@layer components {
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklch, var(--primary) 9%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklch, var(--primary) 9%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  /* calibration bracket: |— proves —| */
+  .measure-bracket::before,
+  .measure-bracket::after {
+    content: "";
+    position: absolute;
+    top: 12%;
+    bottom: 4%;
+    width: 0.45rem;
+    border: 2px solid currentColor;
+    opacity: 0.55;
+  }
+  .measure-bracket::before { left: 0; border-right: 0; }
+  .measure-bracket::after { right: 0; border-left: 0; }
+  /* corner registration marks on figures */
+  .registration-marks::before,
+  .registration-marks::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--primary);
+    pointer-events: none;
+  }
+  .registration-marks::before { top: -8px; left: -8px; border-top: 2px solid; border-left: 2px solid; }
+  .registration-marks::after { top: -8px; right: -8px; border-top: 2px solid; border-right: 2px solid; }
+}
+
+@keyframes pr-scan {
+  from { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  to { top: 100%; opacity: 0; }
 }

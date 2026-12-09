@@ -42,14 +42,14 @@ function SuggestionBlock({ code, file }: { code: string; file: string }) {
       <div className="bg-muted/60 flex items-center justify-between border-b px-3 py-1.5">
         <span className="text-muted-foreground text-xs font-medium">Suggested change</span>
         <Button variant="ghost" size="icon-xs" onClick={copy} aria-label={`Copy suggestion for ${file}`}>
-          {copied ? <CheckIcon className="text-emerald-600" /> : <CopyIcon />}
+          {copied ? <CheckIcon className="text-pass" /> : <CopyIcon />}
         </Button>
       </div>
-      <pre className="overflow-x-auto bg-emerald-500/5 p-0 text-[0.8rem] leading-6">
+      <pre className="overflow-x-auto bg-pass/5 p-0 text-[0.8rem] leading-6">
         <code className="block min-w-fit py-2">
           {code.split("\n").map((line, index) => (
             <span key={index} className="flex">
-              <span className="w-8 shrink-0 text-center text-emerald-600 select-none dark:text-emerald-400" aria-hidden="true">
+              <span className="w-8 shrink-0 text-center text-pass select-none dark:text-pass" aria-hidden="true">
                 +
               </span>
               <span className="pr-4 whitespace-pre">{line || " "}</span>
@@ -111,7 +111,7 @@ export function FindingCard({ finding, onFeedback, pending }: FindingCardProps) 
                 onClick={() => onFeedback("useful")}
                 className={cn(
                   finding.feedback === "useful" &&
-                    "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-400",
+                    "border-pass/40 bg-pass/10 text-pass hover:bg-pass/15 dark:text-pass",
                 )}
               >
                 <ThumbsUpIcon /> Useful
@@ -129,7 +129,7 @@ export function FindingCard({ finding, onFeedback, pending }: FindingCardProps) 
                 onClick={() => onFeedback("false_positive")}
                 className={cn(
                   finding.feedback === "false_positive" &&
-                    "border-rose-500/40 bg-rose-500/10 text-rose-700 hover:bg-rose-500/15 dark:text-rose-400",
+                    "border-fail/40 bg-fail/10 text-fail hover:bg-fail/15 dark:text-fail",
                 )}
               >
                 <ThumbsDownIcon /> False positive
