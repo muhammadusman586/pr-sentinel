@@ -23,9 +23,9 @@ const totalBars = 24
 
 const goalConfig = {
   value: { label: 'Share' },
-  caught: { label: 'Caught', color: 'var(--primary)' },
-  gap: { label: 'Left to target', color: 'color-mix(in oklab, var(--primary) 60%, transparent)' },
-  missed: { label: 'Missed', color: 'color-mix(in oklab, var(--primary) 20%, transparent)' }
+  caught: { label: 'Caught', color: 'var(--signal)' },
+  gap: { label: 'Left to target', color: 'color-mix(in oklab, var(--signal) 35%, transparent)' },
+  missed: { label: 'Missed', color: 'color-mix(in oklab, var(--foreground) 12%, transparent)' }
 } satisfies ChartConfig
 
 const barsConfig = { useful: { label: 'Useful' } } satisfies ChartConfig

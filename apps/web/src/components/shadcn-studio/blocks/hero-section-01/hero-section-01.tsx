@@ -16,8 +16,8 @@ const HeroSection = () => {
       {/* Hero Content */}
       <div className='mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 text-center sm:px-6 lg:px-8'>
         <div className='bg-card inline-grid grid-cols-[auto_auto_auto] divide-x rounded-sm border font-mono text-xs tracking-wide uppercase shadow-xs'>
-          <span className='text-primary flex items-center gap-1.5 px-3 py-1.5 font-semibold'>
-            <span className='bg-primary size-1.5 rounded-full' />
+          <span className='text-signal flex items-center gap-1.5 px-3 py-1.5 font-semibold'>
+            <span className='bg-signal size-1.5 rounded-full' />
             Benchmarked
           </span>
           <span className='text-muted-foreground px-3 py-1.5'>
@@ -31,7 +31,7 @@ const HeroSection = () => {
         <h1 className='text-3xl leading-[1.29167] font-bold text-balance sm:text-4xl lg:text-5xl'>
           AI code review that
           <br />
-          <span className='measure-bracket text-primary relative inline-block px-3'>proves</span> how many bugs it
+          <span className='measure-bracket text-signal relative inline-block px-3'>proves</span> how many bugs it
           catches
         </h1>
 

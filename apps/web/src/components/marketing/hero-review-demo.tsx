@@ -287,7 +287,7 @@ const DashboardScene = ({ t }: { t: number }) => {
         {/* Screenshot with a frame that glides between features */}
         <div className='relative aspect-[16/9] overflow-hidden'>
           <Image
-            src='/hero-dashboard.png'
+            src='/tour-dashboard-light.png'
             alt='PR Sentinel dashboard: PRs reviewed, false-positive rate, latest benchmark, AI spend and review quality'
             fill
             sizes='(min-width: 768px) 640px, 100vw'
@@ -295,7 +295,7 @@ const DashboardScene = ({ t }: { t: number }) => {
             priority
           />
           <Image
-            src='/hero-dashboard-dark.png'
+            src='/tour-dashboard-dark.png'
             alt=''
             fill
             sizes='(min-width: 768px) 640px, 100vw'
