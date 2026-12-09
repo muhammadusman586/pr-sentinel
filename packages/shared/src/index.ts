@@ -143,6 +143,8 @@ export const HealthDTO = z.object({
   db: z.enum(["up", "down"]),
   uptimeSec: z.number(),
   time: z.string(),
+  anthropicConfigured: z.boolean().optional(),
+  githubAppConfigured: z.boolean().optional(),
 });
 
 export const ApiError = z.object({
